@@ -1,0 +1,332 @@
+:root {
+  color-scheme: light;
+  --ink: #19211f;
+  --muted: #69736f;
+  --line: rgba(25, 33, 31, 0.12);
+  --paper: #edf1ef;
+  --panel: #ffffff;
+  --cyan: #168a78;
+  --amber: #bc7133;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #edf1ef;
+  overflow: hidden;
+}
+
+.shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  height: 100dvh;
+}
+
+header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248, 250, 249, .82);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 20px rgba(22, 138, 120, .12);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+}
+
+.brand-mark::before {
+  inset: 7px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+}
+
+.brand-mark::after {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+  right: 2px;
+  bottom: 3px;
+  box-shadow: 0 0 10px rgba(188, 113, 51, .42);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(22, 138, 120, .10), 0 0 12px rgba(22, 138, 120, .38);
+}
+
+main {
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, rgba(244, 247, 245, .44) 0%, transparent 42%, rgba(244, 247, 245, .18) 100%),
+    url("./Gemini_Generated_Image.png") center center / cover no-repeat;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 76%, rgba(22, 138, 120, .08), transparent 19%),
+    linear-gradient(rgba(25, 33, 31, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 33, 31, .035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+}
+
+model-viewer {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+  --progress-bar-color: var(--ink);
+  --progress-bar-height: 2px;
+}
+
+.profile-card {
+  position: absolute;
+  z-index: 3;
+  left: 40px;
+  bottom: 28px;
+  width: min(380px, calc(100vw - 80px));
+  padding: 24px;
+  border: 1px solid rgba(25, 33, 31, 0.10);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 24px 70px rgba(62, 78, 71, .16);
+  backdrop-filter: blur(18px);
+  transform: translateY(18px) scale(.985);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms;
+}
+
+.profile-card.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.profile-card .eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.profile-card h1 {
+  margin: 0;
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.profile-card .role {
+  margin: 10px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.profile-card .phone {
+  display: inline-block;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.profile-card .phone:hover { color: var(--cyan); }
+
+.contact-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.contact-actions a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.contact-actions a:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(114, 212, 188, .12); }
+.contact-actions svg { width: 17px; height: 17px; }
+
+.resume-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.resume-action:hover { transform: translateY(-2px); border-color: var(--amber); background: rgba(229, 168, 90, .12); }
+.resume-action svg { width: 16px; height: 16px; }
+
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.resume-actions .resume-action { margin-top: 0; }
+
+.download-action {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.download-action:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(22, 138, 120, .08); }
+.download-action svg { width: 16px; height: 16px; }
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  right: 40px;
+  bottom: 28px;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .88);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+button:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(22, 138, 120, .08); }
+button:active { transform: translateY(0); }
+button svg { width: 18px; height: 18px; }
+
+.loading {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #edf1ef url("./Gemini_Generated_Image.png") center center / cover no-repeat;
+}
+
+.loading.hidden { opacity: 0; visibility: hidden; }
+
+.loading-ring {
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes card-in {
+  from { transform: translateY(18px) scale(.985); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-card.open { animation: card-in 520ms cubic-bezier(.2,.75,.25,1) both; }
+  .controls button { animation: card-in 520ms 120ms cubic-bezier(.2,.75,.25,1) both; }
+}
+
+@media (max-width: 700px) {
+  header { height: 64px; padding: 0 20px; }
+  .status span:last-child { display: none; }
+  main { background-position: 58% center; }
+  .profile-card { left: 20px; bottom: 76px; width: calc(100vw - 40px); }
+  .profile-card h1 { font-size: 34px; }
+  header .brand { font-size: 11px; }
+  .status span:last-child { font-size: 11px; }
+  .controls { right: 20px; bottom: 16px; }
+}
