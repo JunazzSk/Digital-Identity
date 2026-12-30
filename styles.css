@@ -409,6 +409,9 @@ button svg { width: 18px; height: 18px; }
 @media (max-width: 420px) {
   .profile-card {
     max-height: calc(100dvh - 86px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .profile-card .eyebrow { margin-bottom: 5px; }
   .profile-card h1 { font-size: 24px; }
