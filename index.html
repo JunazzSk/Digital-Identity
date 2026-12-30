@@ -7,7 +7,7 @@
   <meta name="description" content="Junaid Hussain's interactive 3D digital identity, Cloud and DevOps profile, resume, and contact links.">
   <meta name="theme-color" content="#edf1ef">
   <link rel="preload" as="image" href="./Gemini_Generated_Image.png">
-  <link rel="preload" as="fetch" href="./my%20avatar.glb" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="./Avatar.glb" crossorigin="anonymous">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -29,12 +29,11 @@
 
       <model-viewer
         id="avatar"
-        src="./my%20avatar.glb"
+        src="./Avatar.glb"
         alt="A 3D avatar"
         camera-controls
         autoplay
-        animation-name="mixamo.com"
-        animation-crossfade-duration="0"
+        animation-crossfade-duration="0.25"
         touch-action="pan-y"
         interaction-prompt="none"
         shadow-intensity="1.25"
@@ -75,6 +74,13 @@
           </a>
         </div>
       </section>
+
+      <div class="animation-panel" aria-label="Avatar animation controls">
+        <label for="animationSelect">Animation</label>
+        <select id="animationSelect" disabled>
+          <option>Loading...</option>
+        </select>
+      </div>
 
       <div class="controls" aria-label="Avatar controls">
         <button id="cardButton" type="button" aria-label="Toggle contact card" title="Contact">

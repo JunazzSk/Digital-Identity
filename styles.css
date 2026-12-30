@@ -139,10 +139,10 @@ model-viewer {
 .profile-card {
   position: absolute;
   z-index: 3;
-  left: 40px;
+  left: 32px;
   bottom: 28px;
-  width: min(380px, calc(100vw - 80px));
-  padding: 24px;
+  width: min(350px, calc(100vw - 64px));
+  padding: 22px;
   border: 1px solid rgba(25, 33, 31, 0.10);
   border-radius: 8px;
   background: rgba(255, 255, 255, .88);
@@ -270,6 +270,53 @@ model-viewer {
   gap: 8px;
 }
 
+.animation-panel {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  right: 32px;
+  bottom: auto;
+  left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 12px 40px rgba(62, 78, 71, .10);
+  backdrop-filter: blur(10px);
+}
+
+.animation-panel label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.animation-panel select {
+  max-width: 180px;
+  height: 32px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  outline: none;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.animation-panel select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(22, 138, 120, .10);
+}
+
 button {
   width: 44px;
   height: 44px;
@@ -321,12 +368,50 @@ button svg { width: 18px; height: 18px; }
 }
 
 @media (max-width: 700px) {
-  header { height: 64px; padding: 0 20px; }
+  header { height: 58px; padding: 0 16px; }
   .status span:last-child { display: none; }
-  main { background-position: 58% center; }
-  .profile-card { left: 20px; bottom: 76px; width: calc(100vw - 40px); }
-  .profile-card h1 { font-size: 34px; }
+  main { background-position: 52% center; }
+  .profile-card {
+    left: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    padding: 14px 16px;
+  }
+  .profile-card h1 { font-size: 28px; }
+  .profile-card .role { margin: 7px 0 6px; line-height: 1.35; }
+  .profile-card .phone { margin-bottom: 10px; }
   header .brand { font-size: 11px; }
   .status span:last-child { font-size: 11px; }
-  .controls { right: 20px; bottom: 16px; }
+  .contact-actions a { width: 36px; height: 36px; }
+  .resume-actions { margin-top: 8px; }
+  .resume-action { height: 36px; }
+  .download-action { width: 36px; height: 36px; }
+  .controls { top: 12px; right: 12px; bottom: auto; }
+  .controls button { width: 40px; height: 40px; }
+  .animation-panel {
+    top: 12px;
+    right: 100px;
+    bottom: auto;
+    left: 12px;
+    width: fit-content;
+    max-width: calc(100vw - 112px);
+    height: 40px;
+    padding-left: 11px;
+    transform: none;
+  }
+  .animation-panel label { display: none; }
+  .animation-panel select {
+    max-width: 168px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  .profile-card {
+    max-height: calc(100dvh - 86px);
+  }
+  .profile-card .eyebrow { margin-bottom: 5px; }
+  .profile-card h1 { font-size: 24px; }
+  .profile-card .role { max-width: 280px; }
+  .animation-panel select { max-width: 145px; }
 }

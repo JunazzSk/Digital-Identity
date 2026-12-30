@@ -3,6 +3,38 @@ const loading = document.querySelector('#loading');
 const resetButton = document.querySelector('#resetButton');
 const cardButton = document.querySelector('#cardButton');
 const profileCard = document.querySelector('#profileCard');
+const animationSelect = document.querySelector('#animationSelect');
+
+function formatAnimationName(name) {
+  return name
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+function populateAnimations() {
+  const animations = viewer.availableAnimations || [];
+
+  animationSelect.replaceChildren();
+
+  if (!animations.length) {
+    animationSelect.disabled = true;
+    animationSelect.add(new Option('No animations', ''));
+    return;
+  }
+
+  animations.forEach((name) => {
+    animationSelect.add(new Option(formatAnimationName(name), name));
+  });
+
+  const preferredAnimation = animations.find((name) =>
+    /^greeting$/i.test(name)
+  ) || animations[0];
+
+  animationSelect.value = preferredAnimation;
+  animationSelect.disabled = false;
+  viewer.animationName = preferredAnimation;
+  viewer.play();
+}
 
 function hideLoader() {
   loading.classList.add('hidden');
@@ -14,7 +46,12 @@ viewer.addEventListener('load', () => {
   const textNode = viewer.model?.scene?.getObjectByName?.('Text');
   if (textNode) textNode.visible = false;
 
-  viewer.animationName = 'mixamo.com';
+  populateAnimations();
+});
+
+animationSelect.addEventListener('change', () => {
+  if (!animationSelect.value) return;
+  viewer.animationName = animationSelect.value;
   viewer.play();
 });
 

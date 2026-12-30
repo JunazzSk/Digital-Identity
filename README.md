@@ -4,7 +4,7 @@ A responsive 3D digital profile for Junaid Hussain, featuring an animated avatar
 
 ## Features
 
-- Interactive GLB avatar with Blender/Mixamo animation
+- Interactive GLB avatar with 8 selectable animations
 - Responsive full-screen office background
 - Cloud and DevOps engineering profile
 - View and download resume actions
@@ -16,7 +16,7 @@ A responsive 3D digital profile for Junaid Hussain, featuring an animated avatar
 ## Run Locally
 
 ```powershell
-cd "C:\Users\Junaid\Desktop\Avatar file"
+cd "C:\Users\Junaid\Desktop\New folder"
 python -m http.server 5500
 ```
 
@@ -27,7 +27,7 @@ Open `http://localhost:5500` in a browser.
 - `index.html` - Page structure and metadata
 - `styles.css` - Visual design and responsive layout
 - `script.js` - Avatar, loader, and card interactions
-- `my avatar.glb` - 3D avatar model
+- `Avatar.glb` - 3D avatar model with 8 selectable animations
 - `Gemini_Generated_Image.png` - Full-screen background
 - `my-resume.pdf` - Resume document
 
